@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gmail Flex Layout</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      background-color: #f2fdfd;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: row;
+      gap: 20px;
+      padding: 10px 20px;
+    }
+
+    /* Left sidebar */
+    .sidebar {
+      width: 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .write {
+      display: flex;
+      align-items: center;
+      background-color: #a3d9eb;
+      padding: 10px;
+      border-radius: 18px;
+      font-weight: bold;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      border-radius: 0 12px 12px 0;
+      cursor: pointer;
+    }
+
+    .menu-item.active {
+      background-color: lightblue;
+    }
+
+    .labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 5px;
+      font-weight: bold;
+    }
+
+    /* Main content */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .gmail-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search {
+      display: flex;
+      align-items: center;
+      background-color: #d9ecec;
+      border-radius: 20px;
+      padding: 5px 10px;
+      width: 500px;
+    }
+
+    .search input {
+      border: none;
+      background: transparent;
+      padding: 10px;
+      width: 100%;
+      outline: none;
+    }
+
+    .icons {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 10px 0;
+    }
+
+    .toolbar .check {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Email list placeholder */
+    .email-list {
+      background-color: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+      min-height: 300px;
+    }
+    .email-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.email-item {
+  background-color: white;
+  border-radius: 10px;
+  padding: 12px 16px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: relative;
+}
+
+.email-item .sender {
+  font-size: 14px;
+  color: #333;
+}
+
+.email-item .subject {
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.email-item .snippet {
+  font-size: 13px;
+  color: #555;
+}
+
+.email-item .date {
+  position: absolute;
+  right: 16px;
+  top: 12px;
+  font-size: 12px;
+  color: #888;
+}
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="write">
+        <img src="pen.png" width="20" height="20" />
+        <span>Написать</span>
+      </div>
+
+      <div class="menu-item active">
+        <img src="frame.png" width="20" height="20" />
+        <strong>Входящие</strong>
+      </div>
+      <div class="menu-item">
+        <img src="star.png" width="20" height="20" />
+        <span>Помеченные</span>
+      </div>
+      <div class="menu-item">
+        <img src="clock.png" width="20" height="20" />
+        <span>Отложенные</span>
+      </div>
+      <div class="menu-item">
+        <img src="send.png" width="20" height="20" />
+        <span>Отправленные</span>
+      </div>
+      <div class="menu-item">
+        <img src="new-document.png" width="20" height="20" />
+        <span>Черновики</span>
+      </div>
+      <div class="menu-item">
+        <img src="bag.png" width="20" height="20" />
+        <span>Покупки</span>
+      </div>
+      <div class="menu-item">
+        <img src="more (2).png" width="20" height="20" />
+        <span>Еще</span>
+      </div>
+
+      <div class="labels">
+        <span>Ярлыки</span>
+        <span>+</span>
+      </div>
+      <div class="menu-item">
+        <img src="tag.png" width="20" height="20" />
+        <strong>February</strong>
+      </div>
+    </div>
+
+    <!-- Main content -->
+    <div class="main">
+      <div class="topbar">
+        <div class="gmail-logo">
+          <img src="menu.png" width="25" height="25" />
+          <img src="gmail.png" width="35" height="35" />
+          <h3>Gmail</h3>
+        </div>
+
+        <div class="search">
+          <input type="text" placeholder="Поиск в почте" />
+          <img src="loupe.png" width="20" height="20" />
+        </div>
+
+        <div class="icons">
+          <img src="question.png" width="22" height="22" />
+          <img src="gear (2).png" width="22" height="22" />
+          <img src="star (1).png" width="22" height="22" />
+          <img src="menu (1).png" width="22" height="22" />
+          <img src="user (1).png" width="22" height="22" />
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="check">
+          <input type="checkbox" />
+          <img src="sort-down.png" width="10" height="10" />
+        </div>
+        <img src="reload.png" width="20" height="20" />
+        <img src="more (2).png" width="20" height="20" />
+      </div>
+
+      <div class="email-list">
+  <div class="email-item">
+    <div class="sender"><strong>Matt from Frontend</strong></div>
+    <div class="subject">We've launched a new flashcard app challenge!</div>
+    <div class="snippet">Also, our 30% Black Friday sale is still on for discounted Yearly Pro subscriptions...</div>
+    <div class="date">02.12.2025</div>
+  </div>
+
+  <div class="email-item">
+    <div class="sender"><strong>Google</strong></div>
+    <div class="subject">Оповещение системы безопасности</div>
+    <div class="snippet">Вход с нового устройства fgkl73243@gmail.com. Мы заметили, что в ваш аккаунт...</div>
+    <div class="date">01.12.2025</div>
+  </div>
+
+  <div class="email-item">
+    <div class="sender"><strong>Wharton Global Youth</strong></div>
+    <div class="subject">Explore Entrepreneurship & AI with Wharton</div>
+    <div class="snippet">Dear Amina, The December 5 deadline to apply to two Wharton Pre-baccalaureate programs...</div>
+    <div class="date">30.11.2025</div>
+  </div>
+
+  <div class="email-item">
+    <div class="sender"><strong>GitHub</strong></div>
+    <div class="subject">Please review this sign in</div>
+    <div class="snippet">Hey mina-jihc! Your GitHub account was successfully signed in to but we did not recognize the device...</div>
+    <div class="date">29.11.2025</div>
+  </div>
+
+  <div class="email-item">
+    <div class="sender"><strong>Pixabay</strong></div>
+    <div class="subject">👋 Welcome to Pixabay!</div>
+    <div class="snippet">You're all set, u_nclgcx7cq8. Welcome to Pixabay! You can now download millions of free images...</div>
+    <div class="date">28.11.2025</div>
+  </div>
+
+  <div class="email-item">
+    <div class="sender"><strong>2GIS</strong></div>
+    <div class="subject">Поздравляем! У вас новая награда</div>
+    <div class="snippet">Спасибо за ваш вклад в 2ГИС. Он не остался незамеченным, у вас появилась награда...</div>
+    <div class="date">27.11.2025</div>
+  </div>
+</div>
+    </div>
+  </div>
+
+</body>
+</html>
